@@ -7,7 +7,7 @@ import time
 import os
 
 # --- НАСТРОЙКИ ---
-TOKEN = '9121264306:AAFuW46J92VGXyQ28oH4pwpgTnYWYz6bfSU'  # Вставь токен от BotFather
+TOKEN = '9121264306:AAGPL5a5gFbIP8W0az4Gy511ypA3DqlW0oA'  # Вставь токен от BotFather
 bot = telebot.TeleBot(TOKEN)
 
 # --- БАЗА ДАННЫХ ---
@@ -27,6 +27,19 @@ def get_lessons():
         return [line.strip() for line in f.readlines()]
 
 def get_user(user_id):
+    import tg_sqlite_sync # Добавь в самый верх, где импорты
+
+# ... (твой код с токеном) ...
+
+# --- БАЗА ДАННЫХ ---
+def init_db():
+    # Сюда вставь свой новый токен и ID канала (например, @my_physics_backups)
+    syncer = tg_sqlite_sync.SQLiteSync(
+        bot_token=TOKEN,
+        chat_id='@aafhahoihfai',
+        db_path='physics.db'
+    )
+    syncer.start()
     conn = sqlite3.connect('physics.db')
     c = conn.cursor()
     c.execute("SELECT * FROM users WHERE user_id=?", (user_id,))
