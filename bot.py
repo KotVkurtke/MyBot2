@@ -7,7 +7,7 @@ import time
 import os
 
 # --- НАСТРОЙКИ ---
-TOKEN = '9121264306:AAGPL5a5gFbIP8W0az4Gy511ypA3DqlW0oA'  # Вставь токен от BotFather
+TOKEN = '9121264306:AAFuW46J92VGXyQ28oH4pwpgTnYWYz6bfSU'  # Вставь токен от BotFather
 bot = telebot.TeleBot(TOKEN)
 
 # --- БАЗА ДАННЫХ ---
